@@ -5,10 +5,10 @@
   "description": "Let Claude read and change the 3D models you have open in Klei, the macOS modeling app: nodes, meshes, materials, textures and the Viewport, with every change one Undo step.",
   "author": {
     "name": "Estamp",
-    "url": "https://github.com/eduardo22i/klei-claude"
+    "url": "https://estamp.world"
   },
-  "homepage": "https://github.com/eduardo22i/klei-claude",
-  "repository": "https://github.com/eduardo22i/klei-claude",
+  "homepage": "https://github.com/estampworld/klei-claude",
+  "repository": "https://github.com/estampworld/klei-claude",
   "license": "MIT",
   "keywords": [
     "3d",

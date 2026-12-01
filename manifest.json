@@ -7,14 +7,14 @@
   "long_description": "Connects Claude Desktop to Klei, the 3D modeling app, on this Mac. Claude can list your open documents, read their nodes, meshes, materials and textures, see the Viewport, and make changes the way you do: add shapes, rename, move, hide, duplicate, delete and join nodes, set transforms, select vertices, edges and faces, and edit materials and textures. Every change is one Undo step in Klei.\n\nKlei must be open, with **Klei > Settings > AI Clients > Allow AI clients to connect** turned on. The extension only talks to Klei on your Mac, at http://127.0.0.1:7330/mcp.",
   "author": {
     "name": "Estamp",
-    "url": "https://github.com/eduardo22i/klei-claude"
+    "url": "https://estamp.world"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/eduardo22i/klei-claude"
+    "url": "https://github.com/estampworld/klei-claude"
   },
-  "homepage": "https://github.com/eduardo22i/klei-claude",
-  "support": "https://github.com/eduardo22i/klei-claude/issues",
+  "homepage": "https://github.com/estampworld/klei-claude",
+  "support": "https://github.com/estampworld/klei-claude/issues",
   "server": {
     "type": "node",
     "entry_point": "server/index.js",
@@ -41,10 +41,10 @@
       "node": ">=18.0.0"
     }
   },
-  "documentation": "https://github.com/eduardo22i/klei-claude#readme",
+  "documentation": "https://github.com/estampworld/klei-claude#readme",
   "icon": "icon.png",
   "license": "MIT",
   "privacy_policies": [
-    "https://github.com/eduardo22i/klei-claude#privacy-policy"
+    "https://github.com/estampworld/klei-claude#privacy-policy"
   ]
 }
