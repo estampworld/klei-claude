@@ -13,7 +13,7 @@
     "type": "git",
     "url": "https://github.com/estampworld/klei-claude"
   },
-  "homepage": "https://github.com/estampworld/klei-claude",
+  "homepage": "https://klei.estamp.world",
   "support": "https://github.com/estampworld/klei-claude/issues",
   "server": {
     "type": "node",

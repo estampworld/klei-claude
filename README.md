@@ -2,7 +2,7 @@
 
 ![Klei](icon.png)
 
-Let Claude read and change the 3D models you have open in [Klei](https://estamp.world), the 3D modeling app for macOS. Ask Claude what's in your scene, add and arrange shapes, select vertices, edges and faces, or edit materials and textures. Each change Claude makes is one Undo step in Klei, so Edit > Undo reverts it.
+Let Claude read and change the 3D models you have open in [Klei](https://klei.estamp.world), the 3D modeling app for macOS. Ask Claude what's in your scene, add and arrange shapes, select vertices, edges and faces, or edit materials and textures. Each change Claude makes is one Undo step in Klei, so Edit > Undo reverts it.
 
 ## Install
 
