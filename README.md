@@ -1,30 +1,13 @@
-# Klei 3D for Claude
+# Klei 3D for Claude, ChatGPT and Codex
 
-![Klei](assets/icon.png)
+Connects AI apps to [Klei](https://klei.estamp.world), the 3D modeling app for macOS, so they can read and change the models you have open. See [plugin/README.md](plugin/README.md) for what it does, how to install it, and its privacy policy.
 
-Let Claude read and change the 3D models you have open in [Klei](https://klei.estamp.world), the 3D modeling app for macOS. Ask Claude what's in your scene, add and arrange shapes, select vertices, edges and faces, or edit materials and textures. Each change Claude makes is one Undo step in Klei, so Edit > Undo reverts it.
+## Repository layout
 
-## Install
-
-First, in Klei, choose **Klei > Settings…** and turn on **Allow AI clients to connect** in the **AI Clients** section. Klei must be open with that switch on whenever Claude uses it.
-
-- **Claude Code and Cowork:** add the **Klei 3D** plugin from the plugin directory. It brings Klei's tools and a skill that tells Claude how to use them.
-- **ChatGPT desktop app and Codex:** add this repository as a plugin marketplace, then install **Klei 3D** from the **Estamp** marketplace in the Plugins Directory. In Codex, run `codex plugin marketplace add estampworld/klei-claude`. Needs Node.js 18 or later on your Mac.
-- **Claude Desktop chats:** download `klei.mcpb` from the [latest release](https://github.com/estampworld/klei-claude/releases/latest) and double-click it, or drag it into the Claude Desktop window, then select **Install**.
-
-If Claude says Klei isn't reachable, open Klei, check the switch, and try again.
-
-## What Claude can do
-
-Klei's own tools: list the open documents; read their nodes, meshes, materials and textures; draw the Viewport from any angle; add shapes; rename, move, hide, duplicate, delete and join nodes; set transforms; select vertices, edges and faces; and add, change, assign and delete materials and textures.
-
-## How it works
-
-`server/index.js` is a small bridge with no dependencies. Claude, ChatGPT or Codex starts it with Node.js and sends it MCP messages over stdio; the bridge posts each one to Klei's server on your Mac at `http://127.0.0.1:7330/mcp` and passes back Klei's answer. The tools come from Klei, so a newer Klei brings new tools without a new plugin.
-
-Claude often starts before Klei. While Klei is closed, the bridge answers for it so the connection still starts: it lists Klei's tools from `server/tools.json`, a copy of Klei's tool list, and answers each tool call with a message that says to open Klei. Once Klei is open, every message goes to Klei.
-
-The plugin runs nothing else: no hooks, no package downloads, no other network connections.
+- `plugin/` is the plugin itself, the folder that installs: one folder for Claude (`.claude-plugin/plugin.json`, `.mcp.json`) and for ChatGPT and Codex (`plugin.json`, `mcp.json`), with the bridge in `server/`, Klei's skill in `skills/` and the icon in `assets/`.
+- `.agents/plugins/marketplace.json` lists the plugin for ChatGPT and Codex.
+- `manifest.json` is the Claude Desktop extension's manifest; `npm run pack:mcpb` builds `klei.mcpb` from it and the bridge in `plugin/`.
+- `scripts/` and `test/` are the build and the tests.
 
 ## Develop
 
@@ -36,15 +19,11 @@ npm test
 npm run pack
 ```
 
-`npm run pack` saves Klei's current tools to `server/tools.json` (it needs Klei open with the switch on) and writes `klei.mcpb` for Claude Desktop. `npm run zip:openai` writes `klei-3d-openai.zip`, the package OpenAI's plugin portal takes. `KLEI_MCP_URL` points the bridge at another address, for testing.
+```bash
+npm run zip:openai
+```
 
-## Privacy Policy
-
-- **Data collection:** the plugin collects nothing. It passes messages between Claude (or ChatGPT or Codex) and Klei, on your Mac.
-- **Usage and storage:** it keeps nothing: no files, logs, settings or analytics. What Klei sends back (your model's data and pictures) goes to the AI app that asked for it, under that app's privacy policy (Anthropic's for Claude, OpenAI's for ChatGPT and Codex).
-- **Third-party sharing:** the plugin connects only to `127.0.0.1`, Klei on your own Mac, and to no other server.
-- **Data retention:** none. The plugin holds a message only while passing it on.
-- **Contact:** open an issue at https://github.com/estampworld/klei-claude/issues.
+`npm run pack` saves Klei's current tools to `plugin/server/tools.json` (it needs Klei open with Klei > Settings > AI Clients > Allow AI clients to connect on) and writes `klei.mcpb`. `npm run zip:openai` writes `klei-3d-openai.zip`, the package OpenAI's plugin portal takes.
 
 ## License
 

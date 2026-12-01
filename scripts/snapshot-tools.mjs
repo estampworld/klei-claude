@@ -1,4 +1,4 @@
-// Saves Klei's current tool list to server/tools.json, which the bridge offers while Klei is closed.
+// Saves Klei's current tool list to plugin/server/tools.json, which the bridge offers while Klei is closed.
 // Run with Klei open and Klei > Settings > AI Clients > Allow AI clients to connect on, before `npm run pack`.
 import { writeFileSync } from "node:fs";
 
@@ -16,5 +16,5 @@ if (!Array.isArray(result?.tools) || result.tools.length === 0) {
   console.error("Klei answered without tools.");
   process.exit(1);
 }
-writeFileSync(new URL("../server/tools.json", import.meta.url), JSON.stringify(result.tools, null, 2) + "\n");
-console.log(`Saved ${result.tools.length} tools to server/tools.json.`);
+writeFileSync(new URL("../plugin/server/tools.json", import.meta.url), JSON.stringify(result.tools, null, 2) + "\n");
+console.log(`Saved ${result.tools.length} tools to plugin/server/tools.json.`);

@@ -4,11 +4,11 @@
   "private": true,
   "description": "Claude Desktop extension that connects Claude to the Klei 3D modeling app on this Mac.",
   "type": "module",
-  "main": "server/index.js",
   "scripts": {
     "test": "node --test test/",
     "snapshot": "node scripts/snapshot-tools.mjs",
-    "pack": "node scripts/snapshot-tools.mjs && npx -y @anthropic-ai/mcpb@2.1.2 pack . klei.mcpb",
+    "pack": "node scripts/snapshot-tools.mjs && node scripts/pack-mcpb.mjs",
+    "pack:mcpb": "node scripts/pack-mcpb.mjs",
     "zip:openai": "node scripts/build-openai-zip.mjs"
   },
   "engines": {

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { forward, loadSnapshot } from "../server/index.js";
+import { forward, loadSnapshot } from "../plugin/server/index.mjs";
 
 /** Closes a test server and the connections fetch keeps open to it. */
 function stop(server) {
@@ -121,9 +121,9 @@ test("run as a program from a folder with spaces, it answers each line in order"
   t.after(() => stop(klei.server));
   const folder = join(mkdtempSync(join(tmpdir(), "klei-")), "Application Support");
   mkdirSync(folder);
-  const script = join(folder, "index.js");
+  const script = join(folder, "index.mjs");
   writeFileSync(join(folder, "package.json"), '{"type":"module"}');
-  copyFileSync(fileURLToPath(new URL("../server/index.js", import.meta.url)), script);
+  copyFileSync(fileURLToPath(new URL("../plugin/server/index.mjs", import.meta.url)), script);
   const child = spawn(process.execPath, [script], { env: { ...process.env, KLEI_MCP_URL: klei.url } });
   let out = "";
   let err = "";
@@ -139,7 +139,7 @@ test("run as a program from a folder with spaces, it answers each line in order"
 });
 
 test("run as a program with Klei closed, a large tools/list arrives whole", async () => {
-  const script = fileURLToPath(new URL("../server/index.js", import.meta.url));
+  const script = fileURLToPath(new URL("../plugin/server/index.mjs", import.meta.url));
   const child = spawn(process.execPath, [script], { env: { ...process.env, KLEI_MCP_URL: CLOSED } });
   let out = "";
   child.stdout.on("data", (chunk) => (out += chunk));

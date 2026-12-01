@@ -7,7 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+const repo = fileURLToPath(new URL("..", import.meta.url));
+const root = join(repo, "plugin");
 const stage = mkdtempSync(join(tmpdir(), "klei-openai-"));
 for (const entry of ["mcp.json", "skills", "server", "assets", "README.md", "LICENSE"]) {
   cpSync(join(root, entry), join(stage, entry), { recursive: true });
@@ -19,7 +20,7 @@ Object.assign(manifest.extensions["com.openai"].interface, {
 });
 writeFileSync(join(stage, "plugin.json"), JSON.stringify(manifest, null, 2) + "\n");
 
-const zip = join(root, "klei-3d-openai.zip");
+const zip = join(repo, "klei-3d-openai.zip");
 rmSync(zip, { force: true });
 execFileSync("zip", ["-qrX", zip, ".", "-x", ".DS_Store", "*/.DS_Store"], { cwd: stage });
 rmSync(stage, { recursive: true, force: true });
