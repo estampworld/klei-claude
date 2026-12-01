@@ -8,3 +8,6 @@ scripts/
 .mcp.json
 skills/
 .gitignore
+.agents/
+plugin.json
+mcp.json

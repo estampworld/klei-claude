@@ -42,7 +42,7 @@
     }
   },
   "documentation": "https://github.com/estampworld/klei-claude#readme",
-  "icon": "icon.png",
+  "icon": "assets/icon.png",
   "license": "MIT",
   "privacy_policies": [
     "https://github.com/estampworld/klei-claude#privacy-policy"

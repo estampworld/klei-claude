@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "klei-modeler",
+  "version": "1.0.0",
+  "description": "Let Claude read and change the 3D models you have open in Klei, the macOS modeling app: nodes, meshes, materials, textures and the Viewport, with every change one Undo step.",
+  "author": {
+    "name": "Estamp",
+    "url": "https://estamp.world"
+  },
+  "homepage": "https://klei.estamp.world",
+  "repository": "https://github.com/estampworld/klei-claude",
+  "license": "MIT",
+  "keywords": [
+    "3d",
+    "modeling",
+    "mesh",
+    "materials",
+    "macos"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Klei 3D",
+        "shortDescription": "Read and change the 3D models open in Klei on your Mac",
+        "longDescription": "Connects to Klei, the 3D modeling app for macOS, on this Mac. Read the open documents' nodes, meshes, materials and textures, see the Viewport, and make changes the way you do in Klei: add shapes, rename, move, hide, duplicate, delete and join nodes, set transforms, select vertices, edges and faces, and edit materials and textures. Every change is one Undo step in Klei. Klei must be open with Settings > AI Clients > Allow AI clients to connect turned on.",
+        "developerName": "Estamp",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://klei.estamp.world",
+        "privacyPolicyURL": "https://github.com/estampworld/klei-claude#privacy-policy",
+        "defaultPrompt": [
+          "Use Klei 3D to describe the model I have open.",
+          "Use Klei 3D to add a sphere and give it a red material."
+        ],
+        "brandColor": "#3AA0CC",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
