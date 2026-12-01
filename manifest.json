@@ -6,8 +6,8 @@
   "description": "Let Claude read and change the models you have open in Klei.",
   "long_description": "Connects Claude Desktop to Klei, the 3D modeling app, on this Mac. Claude can list your open documents, read their nodes, meshes, materials and textures, see the Viewport, and make changes the way you do: add shapes, rename, move, hide, duplicate, delete and join nodes, set transforms, select vertices, edges and faces, and edit materials and textures. Every change is one Undo step in Klei.\n\nKlei must be open, with **Klei > Settings > AI Clients > Allow AI clients to connect** turned on. The extension only talks to Klei on your Mac, at http://127.0.0.1:7330/mcp.",
   "author": {
-    "name": "Eduardo Irias",
-    "url": "https://github.com/eduardo22i"
+    "name": "Estamp",
+    "url": "https://github.com/eduardo22i/klei-claude"
   },
   "repository": {
     "type": "git",
