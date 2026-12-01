@@ -1,4 +1,4 @@
-# Klei for Claude
+# Klei 3D for Claude
 
 ![Klei](icon.png)
 
@@ -8,7 +8,7 @@ Let Claude read and change the 3D models you have open in [Klei](https://estamp.
 
 First, in Klei, choose **Klei > Settings…** and turn on **Allow AI clients to connect** in the **AI Clients** section. Klei must be open with that switch on whenever Claude uses it.
 
-- **Claude Code and Cowork:** add the **Klei** plugin from the plugin directory. It brings Klei's tools and a skill that tells Claude how to use them.
+- **Claude Code and Cowork:** add the **Klei 3D** plugin from the plugin directory. It brings Klei's tools and a skill that tells Claude how to use them.
 - **Claude Desktop chats:** download `klei.mcpb` from the [latest release](https://github.com/estampworld/klei-claude/releases/latest) and double-click it, or drag it into the Claude Desktop window, then select **Install**.
 
 If Claude says Klei isn't reachable, open Klei, check the switch, and try again.
