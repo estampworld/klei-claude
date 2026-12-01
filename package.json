@@ -9,7 +9,7 @@
     "test": "node --test test/",
     "snapshot": "node scripts/snapshot-tools.mjs",
     "pack": "node scripts/snapshot-tools.mjs && npx -y @anthropic-ai/mcpb@2.1.2 pack . klei.mcpb",
-    "zip:openai": "rm -f klei-3d-openai.zip && git archive --format=zip -o klei-3d-openai.zip HEAD plugin.json mcp.json skills server assets README.md LICENSE"
+    "zip:openai": "node scripts/build-openai-zip.mjs"
   },
   "engines": {
     "node": ">=18"

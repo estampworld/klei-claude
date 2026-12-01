@@ -35,9 +35,7 @@
           "Use Klei 3D to describe the model I have open.",
           "Use Klei 3D to add a sphere and give it a red material."
         ],
-        "brandColor": "#3AA0CC",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "brandColor": "#3AA0CC"
       }
     }
   }
