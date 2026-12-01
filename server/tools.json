@@ -1,0 +1,3617 @@
+[
+  {
+    "description": "Lists the documents open in Klei, each with the ID other tools take as `document`. The one marked isFrontmost is used when a tool isn't given a document.",
+    "outputSchema": {
+      "properties": {
+        "documents": {
+          "type": "array",
+          "description": "The open documents, the one used last first.",
+          "items": {
+            "properties": {
+              "isFrontmost": {
+                "type": "boolean",
+                "description": "Whether tools use it when they aren't given a document."
+              },
+              "mode": {
+                "type": "string",
+                "description": "What the window works on.",
+                "enum": [
+                  "scene",
+                  "mesh",
+                  "uv"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "description": "The file's name, without its extension."
+              },
+              "id": {
+                "type": "string",
+                "description": "The document's ID, which other tools take as `document`."
+              },
+              "isLoaded": {
+                "type": "boolean",
+                "description": "Whether its model has been read."
+              }
+            },
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "mode",
+              "isLoaded",
+              "isFrontmost"
+            ]
+          }
+        }
+      },
+      "type": "object",
+      "required": [
+        "documents"
+      ]
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "name": "list_documents",
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    },
+    "title": "List Documents"
+  },
+  {
+    "title": "Get Scene",
+    "outputSchema": {
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "description": "Every node, parents first.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "children",
+              "isHidden",
+              "isShown",
+              "position",
+              "rotation",
+              "scale",
+              "materials",
+              "effects"
+            ],
+            "properties": {
+              "parent": {
+                "type": "string",
+                "description": "The parent's ID; missing for a top-level node."
+              },
+              "rotation": {
+                "maxItems": 3,
+                "description": "Rotation relative to the parent, in degrees about x, y and z.",
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "bounds": {
+                "properties": {
+                  "min": {
+                    "description": "The lowest corner.",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "max": {
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array",
+                    "description": "The highest corner.",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "type": "object"
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "description": "A material's ID.",
+                  "type": "string"
+                },
+                "description": "The materials its mesh uses."
+              },
+              "mesh": {
+                "required": [
+                  "vertices",
+                  "edges",
+                  "faces",
+                  "triangles"
+                ],
+                "type": "object",
+                "properties": {
+                  "vertices": {
+                    "type": "integer",
+                    "description": "Vertices; corners at one spot count once."
+                  },
+                  "triangles": {
+                    "type": "integer",
+                    "description": "Triangles the faces are made of."
+                  },
+                  "faces": {
+                    "description": "Faces: triangles and quads.",
+                    "type": "integer"
+                  },
+                  "edges": {
+                    "description": "Edges, without the diagonals inside quads.",
+                    "type": "integer"
+                  }
+                }
+              },
+              "position": {
+                "maxItems": 3,
+                "description": "Position relative to the parent.",
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "id": {
+                "type": "string",
+                "description": "The node's ID, which other tools take as `node`."
+              },
+              "kind": {
+                "enum": [
+                  "mesh",
+                  "empty"
+                ],
+                "description": "What the node holds.",
+                "type": "string"
+              },
+              "children": {
+                "description": "The children's IDs, in Hierarchy order.",
+                "type": "array",
+                "items": {
+                  "description": "A child's ID.",
+                  "type": "string"
+                }
+              },
+              "isHidden": {
+                "type": "boolean",
+                "description": "Whether it is hidden itself."
+              },
+              "isShown": {
+                "description": "Whether it is drawn: neither it nor any node above it is hidden.",
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string",
+                "description": "The name the Hierarchy shows."
+              },
+              "effects": {
+                "description": "Its effects, in the order they apply.",
+                "type": "array",
+                "items": {
+                  "required": [
+                    "id",
+                    "kind",
+                    "isEnabled",
+                    "settings"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The effect's ID."
+                    },
+                    "settings": {
+                      "type": "object",
+                      "description": "Its settings, such as levels and method for a subdivision."
+                    },
+                    "isEnabled": {
+                      "type": "boolean",
+                      "description": "Whether it shows; a hidden effect is kept but not drawn."
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "subdivision",
+                        "mirror",
+                        "boolean",
+                        "bend",
+                        "twist",
+                        "thicken",
+                        "shrinkwrap"
+                      ],
+                      "description": "The kind of effect."
+                    }
+                  }
+                }
+              },
+              "scale": {
+                "maxItems": 3,
+                "description": "Scale relative to the parent.",
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "selects": {
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "type": "string",
+          "description": "What the Mesh components bar picks in Mesh mode; set_mode changes it."
+        },
+        "rootNodes": {
+          "type": "array",
+          "description": "The top-level nodes, in Hierarchy order.",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          }
+        },
+        "mode": {
+          "description": "What the window works on.",
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The material's ID, which other tools take as `material`."
+              },
+              "roughness": {
+                "type": "number",
+                "description": "From 0, shiny, to 1, matte."
+              },
+              "name": {
+                "description": "The name the Materials tab shows.",
+                "type": "string"
+              },
+              "users": {
+                "description": "How many meshes use it.",
+                "type": "integer"
+              },
+              "metallic": {
+                "description": "From 0 to 1.",
+                "type": "number"
+              },
+              "textures": {
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "slot",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "height": {
+                      "description": "Height in pixels.",
+                      "type": "integer"
+                    },
+                    "slot": {
+                      "enum": [
+                        "baseColor",
+                        "normal"
+                      ],
+                      "description": "The slot, which get_texture takes.",
+                      "type": "string"
+                    },
+                    "width": {
+                      "description": "Width in pixels.",
+                      "type": "integer"
+                    }
+                  }
+                },
+                "description": "The images it keeps.",
+                "type": "array"
+              },
+              "baseColor": {
+                "minItems": 4,
+                "type": "array",
+                "description": "Red, green, blue and alpha, from 0 to 1.",
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "baseColor",
+              "roughness",
+              "metallic",
+              "textures",
+              "users"
+            ],
+            "type": "object"
+          },
+          "description": "Every material of the model."
+        },
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID."
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The selected nodes; the primary one first."
+        },
+        "bounds": {
+          "type": "object",
+          "required": [
+            "min",
+            "max"
+          ],
+          "properties": {
+            "max": {
+              "minItems": 3,
+              "type": "array",
+              "maxItems": 3,
+              "description": "The highest corner.",
+              "items": {
+                "type": "number"
+              }
+            },
+            "min": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "The lowest corner.",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "type": "object",
+      "required": [
+        "document",
+        "mode",
+        "selects",
+        "selection",
+        "rootNodes",
+        "nodes",
+        "materials"
+      ]
+    },
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "readOnlyHint": true
+    },
+    "name": "get_scene",
+    "inputSchema": {
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      },
+      "type": "object"
+    },
+    "description": "Describes a document's model: every node of the Hierarchy (ID, name, parent and children, whether hidden, transform, bounds in scene space, how many vertices, edges and faces its mesh has, its materials and effects), every material, the window's mode, the node being edited and the selected nodes. Nodes are listed parents first, in Hierarchy order. Use get_mesh for a mesh's vertices and faces."
+  },
+  {
+    "title": "Get Mesh",
+    "outputSchema": {
+      "properties": {
+        "faces": {
+          "items": {
+            "type": "object",
+            "properties": {
+              "uvs": {
+                "description": "Each corner's texture coordinates.",
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 2,
+                  "type": "array",
+                  "minItems": 2,
+                  "description": "u, v"
+                },
+                "type": "array"
+              },
+              "material": {
+                "description": "Its material's ID; missing for the default material.",
+                "type": "string"
+              },
+              "normal": {
+                "minItems": 3,
+                "description": "Which way it faces, in the mesh's own space.",
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "vertices": {
+                "description": "Its corners in order: three, or four for a quad.",
+                "items": {
+                  "type": "integer",
+                  "description": "A vertex number."
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "vertices",
+              "normal"
+            ]
+          },
+          "description": "Faces from `offset`.",
+          "type": "array"
+        },
+        "node": {
+          "description": "The node's ID.",
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "description": "The first vertex, edge and face listed."
+        },
+        "selection": {
+          "properties": {
+            "vertices": {
+              "description": "The selected vertices, when it picks vertices.",
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "description": "A vertex number."
+              }
+            },
+            "node": {
+              "description": "The ID of the node being edited.",
+              "type": "string"
+            },
+            "selects": {
+              "enum": [
+                "vertices",
+                "edges",
+                "faces"
+              ],
+              "description": "What the Mesh components bar picks.",
+              "type": "string"
+            },
+            "undo": {
+              "description": "The name Edit > Undo shows for the step the call made.",
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "description": "How many are selected."
+            },
+            "changed": {
+              "type": "boolean",
+              "description": "Whether the call changed the selection."
+            },
+            "edges": {
+              "description": "The selected edges, when it picks edges.",
+              "type": "array",
+              "items": {
+                "description": "Two vertex numbers.",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "type": "array",
+                "maxItems": 2
+              }
+            },
+            "faces": {
+              "description": "The selected faces, when it picks faces.",
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "description": "A face number."
+              }
+            }
+          },
+          "required": [
+            "node",
+            "selects",
+            "count"
+          ],
+          "type": "object"
+        },
+        "positions": {
+          "type": "array",
+          "description": "Vertex positions from `offset`, in the mesh's own space.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "description": "x, y, z",
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        },
+        "counts": {
+          "properties": {
+            "faces": {
+              "type": "integer",
+              "description": "Faces: triangles and quads."
+            },
+            "edges": {
+              "type": "integer",
+              "description": "Edges, without the diagonals inside quads."
+            },
+            "triangles": {
+              "type": "integer",
+              "description": "Triangles the faces are made of."
+            },
+            "vertices": {
+              "type": "integer",
+              "description": "Vertices; corners at one spot count once."
+            }
+          },
+          "required": [
+            "vertices",
+            "edges",
+            "faces",
+            "triangles"
+          ],
+          "type": "object"
+        },
+        "edges": {
+          "type": "array",
+          "description": "Edges from `offset`.",
+          "items": {
+            "description": "Two vertex numbers.",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "bounds": {
+          "properties": {
+            "max": {
+              "maxItems": 3,
+              "type": "array",
+              "description": "The highest corner.",
+              "minItems": 3,
+              "items": {
+                "type": "number"
+              }
+            },
+            "min": {
+              "maxItems": 3,
+              "type": "array",
+              "description": "The lowest corner.",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object",
+      "required": [
+        "node",
+        "counts",
+        "offset"
+      ]
+    },
+    "annotations": {
+      "openWorldHint": false,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "name": "get_mesh",
+    "inputSchema": {
+      "properties": {
+        "limit": {
+          "description": "How many of each to list, 1000 by default.",
+          "minimum": 1,
+          "maximum": 10000,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "The first vertex, edge and face to list. 0 by default.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "node": {
+          "description": "A node's ID or name, from get_scene.",
+          "type": "string"
+        },
+        "include": {
+          "description": "What to list besides the counts.",
+          "items": {
+            "enum": [
+              "positions",
+              "edges",
+              "faces"
+            ],
+            "description": "A part.",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [
+        "node"
+      ]
+    },
+    "description": "Describes one node's mesh: how many vertices, edges, faces and triangles it has and its bounds, in the mesh's own space (get_scene gives the node's transform). Vertices at one spot are one vertex and two flat triangles that make a quad are one face, numbered as the editing tools number them. `include` adds the data itself: `positions` (each vertex's x, y, z), `edges` (pairs of vertex numbers) and `faces` (corners, normal, texture coordinates and material). In Mesh mode, the mesh being edited also gives its selected vertices, edges or faces. Large meshes come in pages: `offset` and `limit` pick the same range of each list."
+  },
+  {
+    "outputSchema": {
+      "required": [
+        "material",
+        "nodes"
+      ],
+      "type": "object",
+      "properties": {
+        "material": {
+          "properties": {
+            "baseColor": {
+              "maxItems": 4,
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4
+            },
+            "users": {
+              "type": "integer",
+              "description": "How many meshes use it."
+            },
+            "id": {
+              "description": "The material's ID, which other tools take as `material`.",
+              "type": "string"
+            },
+            "textures": {
+              "type": "array",
+              "items": {
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "slot": {
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ],
+                    "description": "The slot, which get_texture takes.",
+                    "type": "string"
+                  },
+                  "height": {
+                    "description": "Height in pixels.",
+                    "type": "integer"
+                  },
+                  "width": {
+                    "description": "Width in pixels.",
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "description": "The images it keeps."
+            },
+            "roughness": {
+              "type": "number",
+              "description": "From 0, shiny, to 1, matte."
+            },
+            "metallic": {
+              "type": "number",
+              "description": "From 0 to 1."
+            },
+            "name": {
+              "type": "string",
+              "description": "The name the Materials tab shows."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ],
+          "type": "object"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "description": "The nodes whose meshes use it."
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "description": "Describes one material: its base color, roughness and metallic values, the size of each image it keeps (get_texture returns the image), and the nodes whose meshes use it.",
+    "name": "get_material",
+    "title": "Get Material",
+    "inputSchema": {
+      "properties": {
+        "material": {
+          "type": "string",
+          "description": "A material's ID or name, from get_scene."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      },
+      "type": "object",
+      "required": [
+        "material"
+      ]
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "required": [
+        "material",
+        "slot"
+      ],
+      "properties": {
+        "maxSize": {
+          "minimum": 16,
+          "type": "integer",
+          "maximum": 4096,
+          "description": "The longest side in pixels, 1024 by default."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "material": {
+          "type": "string",
+          "description": "A material's ID or name, from get_scene."
+        },
+        "slot": {
+          "description": "Which image.",
+          "type": "string",
+          "enum": [
+            "baseColor",
+            "normal"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "get_texture",
+    "description": "Returns the image a material keeps in a slot, `baseColor` or `normal`, as a PNG, scaled down so neither side is longer than `maxSize` pixels. get_material lists the slots that have one.",
+    "title": "Get Texture"
+  },
+  {
+    "inputSchema": {
+      "properties": {
+        "zoom": {
+          "type": "number",
+          "description": "How much closer than the fit that shows the whole model, 1.2 by default."
+        },
+        "projection": {
+          "type": "string",
+          "description": "perspective by default.",
+          "enum": [
+            "perspective",
+            "orthographic"
+          ]
+        },
+        "appearance": {
+          "enum": [
+            "light",
+            "dark"
+          ],
+          "description": "light by default.",
+          "type": "string"
+        },
+        "shading": {
+          "type": "string",
+          "description": "solid by default.",
+          "enum": [
+            "wireframe",
+            "solid",
+            "material"
+          ]
+        },
+        "xRay": {
+          "type": "boolean",
+          "description": "Whether surfaces are see-through, false by default."
+        },
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        },
+        "showsGrid": {
+          "type": "boolean",
+          "description": "Whether the ground grid is drawn, true by default."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Height in pixels, 500 by default.",
+          "maximum": 2048,
+          "minimum": 64
+        },
+        "pitch": {
+          "type": "number",
+          "description": "Degrees the camera tips toward the viewer, 25 by default; 90 looks straight down."
+        },
+        "width": {
+          "description": "Width in pixels, 800 by default.",
+          "maximum": 2048,
+          "minimum": 64,
+          "type": "integer"
+        },
+        "yaw": {
+          "description": "Degrees the camera turns about the up axis, -35 by default.",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "idempotentHint": true
+    },
+    "description": "Draws the document's model as the Viewport does and returns it as a PNG, framed so everything shown fits. Hidden nodes aren't drawn, effects are, and selected nodes are outlined. The camera turns by `yaw` (degrees about the up axis) and then tips by `pitch` (degrees toward the viewer). `zoom` above 1 comes closer than the fit. It doesn't change the window's own Viewport.",
+    "name": "get_viewport_image",
+    "title": "Get Viewport Image"
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "readOnlyHint": false,
+      "idempotentHint": false
+    },
+    "outputSchema": {
+      "properties": {
+        "selection": {
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          }
+        },
+        "nodes": {
+          "description": "The nodes the call made or changed.",
+          "type": "array",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          }
+        },
+        "mode": {
+          "description": "What the window works on after the call.",
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ]
+    },
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "shape"
+      ],
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "cube",
+            "sphere",
+            "cylinder",
+            "cone",
+            "circle",
+            "plane"
+          ],
+          "description": "The shape to add."
+        }
+      }
+    },
+    "name": "add_shape",
+    "description": "Adds a one-meter shape at the scene's origin as a new top-level node with a plain gray material, and selects it, as the Hierarchy's Add menu does. cube, sphere, cylinder and cone are solids; circle and plane are flat. The new node's ID is the first of `nodes`; rename_node and set_transform name and place it.",
+    "title": "Add Shape"
+  },
+  {
+    "description": "Gives a node a new name, the one the Hierarchy shows. Names needn't be unique, but other tools refuse a name two nodes share.",
+    "inputSchema": {
+      "required": [
+        "node",
+        "name"
+      ],
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "string",
+          "description": "A node's ID or name, from get_scene."
+        },
+        "name": {
+          "type": "string",
+          "description": "The new name."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    },
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "type": "object",
+      "properties": {
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step."
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "description": "The selected nodes after the call; the primary one first."
+        },
+        "mode": {
+          "type": "string",
+          "description": "What the window works on after the call.",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The nodes the call made or changed."
+        }
+      }
+    },
+    "name": "rename_node",
+    "title": "Rename Node",
+    "annotations": {
+      "idempotentHint": true,
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "description": "Moves a node, with everything inside it, into another node or to the top level, as dragging it in the Hierarchy does. It keeps its place in the scene, so its transform changes to match the new parent's. `index` is its place among the parent's children, 0 for first; by default it goes last. A node can't go inside itself or one of its own children.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "node"
+      ],
+      "properties": {
+        "node": {
+          "type": "string",
+          "description": "A node's ID or name, from get_scene."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Its place among the parent's children, 0 for first. Last by default."
+        },
+        "parent": {
+          "type": "string",
+          "description": "The new parent's ID or name. Leave it out to move the node to the top level."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    },
+    "name": "move_node",
+    "outputSchema": {
+      "properties": {
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "nodes": {
+          "type": "array",
+          "description": "The nodes the call made or changed.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ],
+          "description": "What the window works on after the call."
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step."
+        },
+        "selection": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ]
+    },
+    "title": "Move Node",
+    "annotations": {
+      "openWorldHint": false,
+      "idempotentHint": true,
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "add_empty_parent",
+    "inputSchema": {
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes.",
+          "items": {
+            "description": "A node's ID or name.",
+            "type": "string"
+          }
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      },
+      "type": "object"
+    },
+    "annotations": {
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "outputSchema": {
+      "properties": {
+        "nodes": {
+          "description": "The nodes the call made or changed.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          }
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "selection": {
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          }
+        },
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        },
+        "mode": {
+          "description": "What the window works on after the call.",
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "type": "object"
+    },
+    "description": "Adds an empty node where the first of `nodes` is and puts the nodes inside it, each keeping its place in the scene, as Create Empty Parent does. The nodes are selected first, as a click would; the new node is selected after and is the first of `nodes` in the result.",
+    "title": "Add Empty Parent"
+  },
+  {
+    "title": "Set Hidden",
+    "description": "Hides or shows nodes, as the Hierarchy's checkbox does. A hidden node isn't drawn, and neither is anything inside it; it stays in the model and is saved.",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "properties": {
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The nodes the call made or changed.",
+          "type": "array"
+        },
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step."
+        },
+        "mode": {
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ],
+          "description": "What the window works on after the call.",
+          "type": "string"
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "selection": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "description": "The selected nodes after the call; the primary one first."
+        }
+      }
+    },
+    "annotations": {
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "name": "set_hidden",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "hidden"
+      ],
+      "properties": {
+        "hidden": {
+          "description": "True hides the nodes, false shows them.",
+          "type": "boolean"
+        },
+        "nodes": {
+          "type": "array",
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes.",
+          "items": {
+            "description": "A node's ID or name.",
+            "type": "string"
+          }
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    }
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "readOnlyHint": false,
+      "idempotentHint": false
+    },
+    "inputSchema": {
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "description": "A node's ID or name.",
+            "type": "string"
+          },
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      },
+      "type": "object"
+    },
+    "description": "Hides every node but `nodes`, what is inside them and what they are inside, as Hide Others (Shift-H) does. The nodes are selected first. If the others are all hidden already, it shows everything again instead, so calling it twice goes back.",
+    "title": "Hide Others",
+    "name": "hide_others",
+    "outputSchema": {
+      "properties": {
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "description": "The nodes the call made or changed.",
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ],
+          "description": "What the window works on after the call.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "selection": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "idempotentHint": false,
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "nodes": {
+          "items": {
+            "description": "A node's ID or name.",
+            "type": "string"
+          },
+          "type": "array",
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes."
+        }
+      },
+      "type": "object"
+    },
+    "title": "Duplicate Nodes",
+    "name": "duplicate_nodes",
+    "description": "Copies nodes, each with everything inside it, next to the originals (same parent, same place, so they sit on top of them), as Duplicate (Command-D) does. The copies are selected and listed in `nodes`; set_transform moves them apart.",
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "properties": {
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "mode": {
+          "type": "string",
+          "description": "What the window works on after the call.",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step."
+        },
+        "selection": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "description": "The selected nodes after the call; the primary one first."
+        },
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "type": "array",
+          "description": "The nodes the call made or changed."
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "delete_nodes",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "properties": {
+        "nodes": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "description": "The nodes the call made or changed."
+        },
+        "selection": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array"
+        },
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ],
+          "description": "What the window works on after the call.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        }
+      }
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID or name."
+          },
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes.",
+          "type": "array"
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    },
+    "description": "Deletes nodes, with everything inside them, as Delete does. Edit > Undo brings them back.",
+    "annotations": {
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    "title": "Delete Nodes"
+  },
+  {
+    "name": "join_nodes",
+    "outputSchema": {
+      "properties": {
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "selection": {
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          }
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "The nodes the call made or changed.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ],
+          "description": "What the window works on after the call.",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ]
+    },
+    "inputSchema": {
+      "required": [
+        "nodes",
+        "into"
+      ],
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "into": {
+          "type": "string",
+          "description": "The ID or name of the node that keeps the joined mesh."
+        },
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID or name."
+          },
+          "type": "array",
+          "description": "The nodes to join into `into`."
+        }
+      },
+      "type": "object"
+    },
+    "description": "Joins the meshes of `nodes` into the mesh of `into`, which keeps its place, name and effects, as Join (Command-J) does. The other nodes go; whatever was inside them moves into `into`, keeping its place in the scene. `into` and at least one of `nodes` must have meshes, and `into` can't be inside one of them.",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "readOnlyHint": false,
+      "openWorldHint": false
+    },
+    "title": "Join Nodes"
+  },
+  {
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "node"
+      ],
+      "properties": {
+        "rotation": {
+          "maxItems": 3,
+          "description": "Rotation relative to the parent, in degrees about x, y and z.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3
+        },
+        "node": {
+          "description": "A node's ID or name, from get_scene.",
+          "type": "string"
+        },
+        "scale": {
+          "maxItems": 3,
+          "description": "Scale relative to the parent; 1 is the mesh's own size.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3
+        },
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        },
+        "position": {
+          "maxItems": 3,
+          "description": "Position relative to the parent, in meters.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3
+        }
+      }
+    },
+    "title": "Set Transform",
+    "description": "Sets a node's position, rotation and scale relative to its parent, as typing them in the Inspector does. Rotation is in degrees about x, then y, then z. Values left out stay as they are. Only this node changes, whatever else is selected; get_scene gives the current values.",
+    "name": "set_transform",
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "readOnlyHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "description": "The nodes the call made or changed.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mode": {
+          "description": "What the window works on after the call.",
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        },
+        "selection": {
+          "description": "The selected nodes after the call; the primary one first.",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "type": "array"
+        },
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ]
+    }
+  },
+  {
+    "inputSchema": {
+      "properties": {
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes.",
+          "items": {
+            "description": "A node's ID or name.",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "description": "What to bake in. all by default.",
+          "type": "string",
+          "enum": [
+            "all",
+            "rotationAndScale",
+            "scale"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "title": "Absorb Transform",
+    "description": "Bakes part of each mesh node's transform into its mesh, as Absorb Transform does, so the node looks the same but its transform goes back to none: `all` moves the origin to the parent's, `rotationAndScale` keeps the position, `scale` keeps the position and rotation. Nodes without a mesh are left alone. Scene mode only; the nodes are selected first.",
+    "name": "absorb_transform",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "type": "object",
+      "properties": {
+        "selection": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "The nodes the call made or changed.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          }
+        },
+        "mode": {
+          "description": "What the window works on after the call.",
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "description": "Selects nodes, as clicking and Shift-clicking them in the Hierarchy does; an empty list selects none. The primary node, the one the Inspector shows, is `primary` or else the first of `nodes`. Choosing another node than the one being edited ends Mesh mode. Selecting nodes isn't an Undo step, as in the app.",
+    "name": "select_nodes",
+    "inputSchema": {
+      "required": [
+        "nodes"
+      ],
+      "properties": {
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        },
+        "primary": {
+          "description": "The ID or name of the node the Inspector shows. The first of nodes by default.",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "The nodes to select; [] selects none.",
+          "type": "array",
+          "items": {
+            "description": "A node's ID or name.",
+            "type": "string"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "title": "Select Nodes",
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "properties": {
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The nodes the call made or changed.",
+          "type": "array"
+        },
+        "editing": {
+          "description": "In Mesh and UV mode, the ID of the node being edited.",
+          "type": "string"
+        },
+        "selection": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The selected nodes after the call; the primary one first.",
+          "type": "array"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "mode": {
+          "description": "What the window works on after the call.",
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  {
+    "description": "Switches the window between Scene mode (whole nodes), Mesh mode (one mesh's vertices, edges and faces) and UV mode (its texture coordinates), as the Mode bar does. Mesh and UV mode edit `node`, or the selected node, which must have a mesh. `selects` sets what the Mesh components bar picks; the selection carries over to the new kind as in the app (vertices become the edges and faces they cover, and so on). Changing mode isn't an Undo step.",
+    "name": "set_mode",
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "readOnlyHint": false,
+      "idempotentHint": true
+    },
+    "title": "Set Mode",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes",
+        "mode",
+        "selection"
+      ],
+      "properties": {
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step."
+        },
+        "editing": {
+          "type": "string",
+          "description": "In Mesh and UV mode, the ID of the node being edited."
+        },
+        "nodes": {
+          "type": "array",
+          "description": "The nodes the call made or changed.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          }
+        },
+        "selection": {
+          "type": "array",
+          "description": "The selected nodes after the call; the primary one first.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ],
+          "description": "What the window works on after the call."
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        }
+      }
+    },
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "selects": {
+          "type": "string",
+          "description": "What the Mesh components bar picks.",
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ]
+        },
+        "node": {
+          "type": "string",
+          "description": "For Mesh and UV mode, the ID or name of the mesh to edit. The selected node by default."
+        },
+        "mode": {
+          "type": "string",
+          "description": "The mode.",
+          "enum": [
+            "scene",
+            "mesh",
+            "uv"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "select_elements",
+    "annotations": {
+      "readOnlyHint": false,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        },
+        "extend": {
+          "description": "Adds to the selection instead of replacing it. False by default.",
+          "type": "boolean"
+        },
+        "vertices": {
+          "description": "Which vertices: \"all\", {\"indices\": [0, 3]} by vertex number, {\"ofFaces\": <faces>} for the corners of those faces, or {\"at\": [[x, y, z]]} for the vertices at those points of the mesh's own space.",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "all"
+              ]
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "edges": {
+          "description": "Which edges: \"all\", \"boundary\" for the edges only one face uses, {\"indices\": [[0, 1], [1, 2]]} by their two vertex numbers, {\"ofFaces\": <faces>} for the sides of those faces, or {\"between\": [[[x, y, z], [x, y, z]]]} for the edges joining those points of the mesh's own space.",
+          "anyOf": [
+            {
+              "enum": [
+                "all",
+                "boundary"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "faces": {
+          "description": "Which faces: \"all\", {\"indices\": [0, 3]} by face number, {\"facing\": \"+z\"} for those pointing that way in the mesh's own space (+x, -x, +y, -y, +z, -z), or {\"at\": [[x, y, z]]} for those whose middle is at those points. {\"indices\": []} selects none.",
+          "anyOf": [
+            {
+              "enum": [
+                "all"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    "description": "In Mesh mode, selects vertices, edges or faces of the mesh being edited, as clicking them in the Viewport does, numbered as get_mesh numbers them. Give the kind the Mesh components bar picks (get_scene's `selects`; set_mode changes it): `vertices`, `edges` or `faces`. `extend` adds to the selection. \"all\" selects every one and {\"indices\": []} none. One Undo step named Select, as in the app.",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ],
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "items": {
+            "description": "A vertex number.",
+            "type": "integer"
+          },
+          "description": "The selected vertices, when it picks vertices."
+        },
+        "node": {
+          "description": "The ID of the node being edited.",
+          "type": "string"
+        },
+        "selects": {
+          "description": "What the Mesh components bar picks.",
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "count": {
+          "description": "How many are selected.",
+          "type": "integer"
+        },
+        "changed": {
+          "description": "Whether the call changed the selection.",
+          "type": "boolean"
+        },
+        "edges": {
+          "description": "The selected edges, when it picks edges.",
+          "items": {
+            "type": "array",
+            "maxItems": 2,
+            "description": "Two vertex numbers.",
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "type": "array"
+        },
+        "faces": {
+          "description": "The selected faces, when it picks faces.",
+          "items": {
+            "type": "integer",
+            "description": "A face number."
+          },
+          "type": "array"
+        }
+      }
+    },
+    "title": "Select Elements"
+  },
+  {
+    "name": "select_loop",
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "required": [
+        "edge"
+      ],
+      "properties": {
+        "edge": {
+          "maxItems": 2,
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "number"
+          },
+          "description": "The edge to start from, as two vertex numbers."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "face": {
+          "minimum": 0,
+          "type": "integer",
+          "description": "Picking faces, the face to start from, which `edge` must be a side of; the loop runs across that side. Picking edges or vertices, the face beside `edge` a loop turns toward where it could go either way."
+        },
+        "extend": {
+          "type": "boolean",
+          "description": "Adds to the selection instead of replacing it. False by default."
+        }
+      },
+      "type": "object"
+    },
+    "description": "In Mesh mode, selects the loop through an edge, as Option-click does: picking edges, the edges that run on from it end to end; picking vertices, their vertices; picking faces, the row of faces along a side of `face`. One Undo step named Select.",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ],
+      "properties": {
+        "vertices": {
+          "description": "The selected vertices, when it picks vertices.",
+          "type": "array",
+          "items": {
+            "description": "A vertex number.",
+            "type": "integer"
+          }
+        },
+        "selects": {
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "description": "What the Mesh components bar picks.",
+          "type": "string"
+        },
+        "node": {
+          "description": "The ID of the node being edited.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "count": {
+          "description": "How many are selected.",
+          "type": "integer"
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed the selection."
+        },
+        "edges": {
+          "description": "The selected edges, when it picks edges.",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "description": "Two vertex numbers.",
+            "minItems": 2
+          }
+        },
+        "faces": {
+          "description": "The selected faces, when it picks faces.",
+          "type": "array",
+          "items": {
+            "description": "A face number.",
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "title": "Select Loop"
+  },
+  {
+    "name": "select_ring",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "description": "In Mesh mode, selects the ring through an edge, as Command-Option-click does: picking edges, the edges side by side across the faces from it; picking vertices, their vertices; picking faces, the column of faces across a side of `face`. One Undo step named Select.",
+    "inputSchema": {
+      "required": [
+        "edge"
+      ],
+      "type": "object",
+      "properties": {
+        "face": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Picking faces, the face to start from, which `edge` must be a side of; the ring runs across that side. Picking edges or vertices, the face beside `edge` a loop turns toward where it could go either way."
+        },
+        "edge": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "The edge to start from, as two vertex numbers."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "extend": {
+          "type": "boolean",
+          "description": "Adds to the selection instead of replacing it. False by default."
+        }
+      }
+    },
+    "title": "Select Ring",
+    "outputSchema": {
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "vertices": {
+          "type": "array",
+          "items": {
+            "description": "A vertex number.",
+            "type": "integer"
+          },
+          "description": "The selected vertices, when it picks vertices."
+        },
+        "node": {
+          "type": "string",
+          "description": "The ID of the node being edited."
+        },
+        "selects": {
+          "type": "string",
+          "description": "What the Mesh components bar picks.",
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ]
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "count": {
+          "type": "integer",
+          "description": "How many are selected."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed the selection."
+        },
+        "edges": {
+          "type": "array",
+          "description": "The selected edges, when it picks edges.",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "description": "Two vertex numbers.",
+            "type": "array",
+            "maxItems": 2
+          }
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "description": "A face number.",
+            "type": "integer"
+          },
+          "description": "The selected faces, when it picks faces."
+        }
+      }
+    }
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "name": "select_boundary",
+    "description": "In Mesh mode, selects the edges only one face uses, which go round the holes and open borders of the mesh, as Select Boundary Loop does; picking vertices, the vertices at their ends. Picking faces has nothing to select. One Undo step named Select.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ],
+      "properties": {
+        "vertices": {
+          "items": {
+            "type": "integer",
+            "description": "A vertex number."
+          },
+          "type": "array",
+          "description": "The selected vertices, when it picks vertices."
+        },
+        "selects": {
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "type": "string",
+          "description": "What the Mesh components bar picks."
+        },
+        "node": {
+          "type": "string",
+          "description": "The ID of the node being edited."
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "count": {
+          "type": "integer",
+          "description": "How many are selected."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed the selection."
+        },
+        "edges": {
+          "items": {
+            "description": "Two vertex numbers.",
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "type": "array",
+          "description": "The selected edges, when it picks edges."
+        },
+        "faces": {
+          "description": "The selected faces, when it picks faces.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "description": "A face number."
+          }
+        }
+      }
+    },
+    "title": "Select Boundary"
+  },
+  {
+    "title": "Grow Selection",
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false,
+      "openWorldHint": false,
+      "idempotentHint": false
+    },
+    "description": "In Mesh mode, adds the vertices, edges or faces next to the selection, one step out, as Select > Grow does. One Undo step named Select.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "vertices": {
+          "description": "The selected vertices, when it picks vertices.",
+          "type": "array",
+          "items": {
+            "description": "A vertex number.",
+            "type": "integer"
+          }
+        },
+        "node": {
+          "type": "string",
+          "description": "The ID of the node being edited."
+        },
+        "selects": {
+          "description": "What the Mesh components bar picks.",
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "description": "How many are selected."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed the selection."
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            },
+            "description": "Two vertex numbers.",
+            "type": "array",
+            "maxItems": 2
+          },
+          "description": "The selected edges, when it picks edges."
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "description": "A face number."
+          },
+          "description": "The selected faces, when it picks faces."
+        }
+      },
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ]
+    },
+    "name": "grow_selection"
+  },
+  {
+    "description": "In Mesh mode, takes the vertices, edges or faces at the edge of the selection out of it, one step in, as Select > Shrink does. One Undo step named Select.",
+    "annotations": {
+      "readOnlyHint": false,
+      "openWorldHint": false,
+      "idempotentHint": false,
+      "destructiveHint": false
+    },
+    "title": "Shrink Selection",
+    "inputSchema": {
+      "properties": {
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "vertices": {
+          "description": "The selected vertices, when it picks vertices.",
+          "items": {
+            "type": "integer",
+            "description": "A vertex number."
+          },
+          "type": "array"
+        },
+        "selects": {
+          "description": "What the Mesh components bar picks.",
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "type": "string"
+        },
+        "node": {
+          "description": "The ID of the node being edited.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "count": {
+          "description": "How many are selected.",
+          "type": "integer"
+        },
+        "changed": {
+          "description": "Whether the call changed the selection.",
+          "type": "boolean"
+        },
+        "edges": {
+          "description": "The selected edges, when it picks edges.",
+          "items": {
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            },
+            "description": "Two vertex numbers.",
+            "maxItems": 2,
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "faces": {
+          "description": "The selected faces, when it picks faces.",
+          "items": {
+            "description": "A face number.",
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ]
+    },
+    "name": "shrink_selection"
+  },
+  {
+    "description": "In Mesh mode, selects the vertices, edges or faces that weren't selected and lets go of the ones that were, as Select > Invert does. One Undo step named Select.",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "readOnlyHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      }
+    },
+    "title": "Invert Selection",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "node",
+        "selects",
+        "count"
+      ],
+      "properties": {
+        "vertices": {
+          "items": {
+            "description": "A vertex number.",
+            "type": "integer"
+          },
+          "description": "The selected vertices, when it picks vertices.",
+          "type": "array"
+        },
+        "selects": {
+          "enum": [
+            "vertices",
+            "edges",
+            "faces"
+          ],
+          "type": "string",
+          "description": "What the Mesh components bar picks."
+        },
+        "node": {
+          "description": "The ID of the node being edited.",
+          "type": "string"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "count": {
+          "description": "How many are selected.",
+          "type": "integer"
+        },
+        "changed": {
+          "description": "Whether the call changed the selection.",
+          "type": "boolean"
+        },
+        "edges": {
+          "type": "array",
+          "description": "The selected edges, when it picks edges.",
+          "items": {
+            "description": "Two vertex numbers.",
+            "minItems": 2,
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 2
+          }
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "description": "A face number.",
+            "type": "integer"
+          },
+          "description": "The selected faces, when it picks faces."
+        }
+      }
+    },
+    "name": "invert_selection"
+  },
+  {
+    "title": "Add Material",
+    "annotations": {
+      "openWorldHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Adds a plain gray material to the model, used by nothing yet, as the Materials tab's New Material does. set_material gives it a name and values; assign_material puts it on meshes.",
+    "name": "add_material",
+    "inputSchema": {
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      },
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "nodes": {
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "material": {
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ],
+          "properties": {
+            "baseColor": {
+              "items": {
+                "type": "number"
+              },
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            "users": {
+              "description": "How many meshes use it.",
+              "type": "integer"
+            },
+            "id": {
+              "description": "The material's ID, which other tools take as `material`.",
+              "type": "string"
+            },
+            "textures": {
+              "items": {
+                "properties": {
+                  "height": {
+                    "description": "Height in pixels.",
+                    "type": "integer"
+                  },
+                  "width": {
+                    "description": "Width in pixels.",
+                    "type": "integer"
+                  },
+                  "slot": {
+                    "type": "string",
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ],
+                    "description": "The slot, which get_texture takes."
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ]
+              },
+              "description": "The images it keeps.",
+              "type": "array"
+            },
+            "roughness": {
+              "description": "From 0, shiny, to 1, matte.",
+              "type": "number"
+            },
+            "metallic": {
+              "description": "From 0 to 1.",
+              "type": "number"
+            },
+            "name": {
+              "description": "The name the Materials tab shows.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object",
+      "required": [
+        "changed",
+        "nodes"
+      ]
+    }
+  },
+  {
+    "title": "Duplicate Material",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Adds a copy of a material, with the same values and images and its own ID, used by nothing yet, as the Materials tab's Duplicate does. Change the copy with set_material without changing the meshes that use the original.",
+    "name": "duplicate_material",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "material"
+      ],
+      "properties": {
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        },
+        "material": {
+          "description": "A material's ID or name, from get_scene.",
+          "type": "string"
+        }
+      }
+    },
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes"
+      ],
+      "type": "object",
+      "properties": {
+        "material": {
+          "type": "object",
+          "properties": {
+            "baseColor": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "users": {
+              "type": "integer",
+              "description": "How many meshes use it."
+            },
+            "id": {
+              "description": "The material's ID, which other tools take as `material`.",
+              "type": "string"
+            },
+            "textures": {
+              "items": {
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "description": "Width in pixels."
+                  },
+                  "height": {
+                    "type": "integer",
+                    "description": "Height in pixels."
+                  },
+                  "slot": {
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ],
+                    "type": "string",
+                    "description": "The slot, which get_texture takes."
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ]
+              },
+              "type": "array",
+              "description": "The images it keeps."
+            },
+            "roughness": {
+              "type": "number",
+              "description": "From 0, shiny, to 1, matte."
+            },
+            "metallic": {
+              "description": "From 0 to 1.",
+              "type": "number"
+            },
+            "name": {
+              "type": "string",
+              "description": "The name the Materials tab shows."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ]
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array",
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one."
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  {
+    "description": "Takes a material out of the model, as the Materials tab's Delete does. Meshes that used it go back to the default material; they are listed in `nodes`.",
+    "name": "delete_material",
+    "annotations": {
+      "readOnlyHint": false,
+      "idempotentHint": true,
+      "destructiveHint": true,
+      "openWorldHint": false
+    },
+    "title": "Delete Material",
+    "inputSchema": {
+      "properties": {
+        "material": {
+          "type": "string",
+          "description": "A material's ID or name, from get_scene."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        }
+      },
+      "type": "object",
+      "required": [
+        "material"
+      ]
+    },
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes"
+      ],
+      "properties": {
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "material": {
+          "properties": {
+            "baseColor": {
+              "minItems": 4,
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "type": "array"
+            },
+            "users": {
+              "description": "How many meshes use it.",
+              "type": "integer"
+            },
+            "id": {
+              "description": "The material's ID, which other tools take as `material`.",
+              "type": "string"
+            },
+            "textures": {
+              "items": {
+                "properties": {
+                  "height": {
+                    "description": "Height in pixels.",
+                    "type": "integer"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "description": "Width in pixels."
+                  },
+                  "slot": {
+                    "type": "string",
+                    "description": "The slot, which get_texture takes.",
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ]
+                  }
+                },
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ],
+                "type": "object"
+              },
+              "type": "array",
+              "description": "The images it keeps."
+            },
+            "roughness": {
+              "type": "number",
+              "description": "From 0, shiny, to 1, matte."
+            },
+            "metallic": {
+              "type": "number",
+              "description": "From 0 to 1."
+            },
+            "name": {
+              "description": "The name the Materials tab shows.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ],
+          "type": "object"
+        },
+        "nodes": {
+          "type": "array",
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          }
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "description": "Changes a material's name, base color, roughness or metallic, as the Materials tab does; what is left out stays as it is. Every mesh using the material changes, so duplicate_material first to change only some of them. A material with a baseColor image draws the image instead of the base color.",
+    "inputSchema": {
+      "properties": {
+        "roughness": {
+          "minimum": 0,
+          "type": "number",
+          "maximum": 1,
+          "description": "From 0, shiny, to 1, matte."
+        },
+        "material": {
+          "type": "string",
+          "description": "A material's ID or name, from get_scene."
+        },
+        "document": {
+          "type": "string",
+          "description": "The document's ID from list_documents. Leave it out for the window used last."
+        },
+        "metallic": {
+          "minimum": 0,
+          "type": "number",
+          "maximum": 1,
+          "description": "From 0, not metal, to 1, metal."
+        },
+        "baseColor": {
+          "minItems": 3,
+          "type": "array",
+          "description": "Red, green, blue and, if given, alpha, from 0 to 1, in sRGB as a color picker gives them.",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "maxItems": 4
+        },
+        "name": {
+          "type": "string",
+          "description": "The name the Materials tab shows. An empty one shows it numbered."
+        }
+      },
+      "required": [
+        "material"
+      ],
+      "type": "object"
+    },
+    "title": "Set Material",
+    "name": "set_material",
+    "outputSchema": {
+      "properties": {
+        "material": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ],
+          "properties": {
+            "baseColor": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "maxItems": 4,
+              "type": "array"
+            },
+            "users": {
+              "description": "How many meshes use it.",
+              "type": "integer"
+            },
+            "id": {
+              "type": "string",
+              "description": "The material's ID, which other tools take as `material`."
+            },
+            "textures": {
+              "items": {
+                "properties": {
+                  "width": {
+                    "description": "Width in pixels.",
+                    "type": "integer"
+                  },
+                  "height": {
+                    "description": "Height in pixels.",
+                    "type": "integer"
+                  },
+                  "slot": {
+                    "description": "The slot, which get_texture takes.",
+                    "type": "string",
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ]
+                  }
+                },
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ],
+                "type": "object"
+              },
+              "description": "The images it keeps.",
+              "type": "array"
+            },
+            "roughness": {
+              "description": "From 0, shiny, to 1, matte.",
+              "type": "number"
+            },
+            "metallic": {
+              "description": "From 0 to 1.",
+              "type": "number"
+            },
+            "name": {
+              "description": "The name the Materials tab shows.",
+              "type": "string"
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one."
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "changed",
+        "nodes"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "inputSchema": {
+      "required": [
+        "material"
+      ],
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID or name."
+          },
+          "description": "The nodes, by ID or name. Leave it out for the selected nodes.",
+          "type": "array"
+        },
+        "replacing": {
+          "description": "The material to swap out, by ID or name, or \"default\". Leave it out to change the whole mesh.",
+          "type": "string"
+        },
+        "material": {
+          "description": "The material to use, by ID or name, or \"default\".",
+          "type": "string"
+        },
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        }
+      }
+    },
+    "name": "assign_material",
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes"
+      ],
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one.",
+          "items": {
+            "description": "A node's ID.",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "material": {
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ],
+          "properties": {
+            "metallic": {
+              "description": "From 0 to 1.",
+              "type": "number"
+            },
+            "roughness": {
+              "description": "From 0, shiny, to 1, matte.",
+              "type": "number"
+            },
+            "users": {
+              "description": "How many meshes use it.",
+              "type": "integer"
+            },
+            "name": {
+              "description": "The name the Materials tab shows.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The material's ID, which other tools take as `material`.",
+              "type": "string"
+            },
+            "textures": {
+              "description": "The images it keeps.",
+              "items": {
+                "properties": {
+                  "width": {
+                    "description": "Width in pixels.",
+                    "type": "integer"
+                  },
+                  "height": {
+                    "description": "Height in pixels.",
+                    "type": "integer"
+                  },
+                  "slot": {
+                    "description": "The slot, which get_texture takes.",
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "baseColor": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        }
+      }
+    },
+    "title": "Assign Material",
+    "annotations": {
+      "idempotentHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Makes the meshes of `nodes` use a material, shared rather than copied, as the Materials tab does. Without `replacing`, the whole mesh uses it; with `replacing`, only the parts that used that material do, so a mesh with several materials keeps the others. The word \"default\" names the default material, which only `replacing` can give back: {\"material\": \"default\", \"replacing\": \"Red\"} takes Red off. A material whose own name is \"default\" is named by its ID."
+  },
+  {
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "material",
+        "slot",
+        "image"
+      ],
+      "properties": {
+        "material": {
+          "description": "A material's ID or name, from get_scene.",
+          "type": "string"
+        },
+        "image": {
+          "description": "PNG or JPEG data in base64, with or without a data: URL prefix.",
+          "type": "string"
+        },
+        "slot": {
+          "description": "Which image.",
+          "enum": [
+            "baseColor",
+            "normal"
+          ],
+          "type": "string"
+        },
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        }
+      }
+    },
+    "name": "set_texture",
+    "outputSchema": {
+      "required": [
+        "changed",
+        "nodes"
+      ],
+      "type": "object",
+      "properties": {
+        "material": {
+          "type": "object",
+          "properties": {
+            "roughness": {
+              "description": "From 0, shiny, to 1, matte.",
+              "type": "number"
+            },
+            "metallic": {
+              "description": "From 0 to 1.",
+              "type": "number"
+            },
+            "users": {
+              "description": "How many meshes use it.",
+              "type": "integer"
+            },
+            "name": {
+              "description": "The name the Materials tab shows.",
+              "type": "string"
+            },
+            "id": {
+              "description": "The material's ID, which other tools take as `material`.",
+              "type": "string"
+            },
+            "textures": {
+              "description": "The images it keeps.",
+              "items": {
+                "properties": {
+                  "slot": {
+                    "description": "The slot, which get_texture takes.",
+                    "type": "string",
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ]
+                  },
+                  "width": {
+                    "type": "integer",
+                    "description": "Width in pixels."
+                  },
+                  "height": {
+                    "description": "Height in pixels.",
+                    "type": "integer"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ]
+              },
+              "type": "array"
+            },
+            "baseColor": {
+              "description": "Red, green, blue and alpha, from 0 to 1.",
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ]
+        },
+        "undo": {
+          "type": "string",
+          "description": "The name Edit > Undo shows for the step the call made."
+        },
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "type": "array",
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step."
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "destructiveHint": false
+    },
+    "title": "Set Texture",
+    "description": "Puts an image in one of a material's slots, `baseColor` or `normal`, as the Materials tab's Choose Image does; every mesh using the material shows it, laid out by the mesh's UVs. The image is PNG or JPEG data in base64, and the whole call must be under 4 MB; each side is at most 8192 pixels. A baseColor image is drawn instead of the base color."
+  },
+  {
+    "title": "Delete Texture",
+    "description": "Removes the image in one of a material's slots, `baseColor` or `normal`, as the Materials tab's Remove does. Without a baseColor image the material shows its base color again.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "description": "Which image.",
+          "type": "string",
+          "enum": [
+            "baseColor",
+            "normal"
+          ]
+        },
+        "material": {
+          "description": "A material's ID or name, from get_scene.",
+          "type": "string"
+        },
+        "document": {
+          "description": "The document's ID from list_documents. Leave it out for the window used last.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material",
+        "slot"
+      ]
+    },
+    "name": "delete_texture",
+    "annotations": {
+      "idempotentHint": true,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "undo": {
+          "description": "The name Edit > Undo shows for the step the call made.",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "type": "string",
+            "description": "A node's ID."
+          },
+          "description": "The nodes the call changed: those given a material, those that used a deleted one, or those whose meshes show a changed one.",
+          "type": "array"
+        },
+        "changed": {
+          "description": "Whether the call changed anything. One that finds nothing to do leaves no Undo step.",
+          "type": "boolean"
+        },
+        "material": {
+          "properties": {
+            "roughness": {
+              "type": "number",
+              "description": "From 0, shiny, to 1, matte."
+            },
+            "metallic": {
+              "type": "number",
+              "description": "From 0 to 1."
+            },
+            "users": {
+              "type": "integer",
+              "description": "How many meshes use it."
+            },
+            "name": {
+              "type": "string",
+              "description": "The name the Materials tab shows."
+            },
+            "id": {
+              "type": "string",
+              "description": "The material's ID, which other tools take as `material`."
+            },
+            "textures": {
+              "items": {
+                "type": "object",
+                "properties": {
+                  "height": {
+                    "type": "integer",
+                    "description": "Height in pixels."
+                  },
+                  "slot": {
+                    "type": "string",
+                    "description": "The slot, which get_texture takes.",
+                    "enum": [
+                      "baseColor",
+                      "normal"
+                    ]
+                  },
+                  "width": {
+                    "type": "integer",
+                    "description": "Width in pixels."
+                  }
+                },
+                "required": [
+                  "slot",
+                  "width",
+                  "height"
+                ]
+              },
+              "type": "array",
+              "description": "The images it keeps."
+            },
+            "baseColor": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array",
+              "maxItems": 4,
+              "minItems": 4,
+              "description": "Red, green, blue and alpha, from 0 to 1."
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "baseColor",
+            "roughness",
+            "metallic",
+            "textures",
+            "users"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "changed",
+        "nodes"
+      ]
+    }
+  }
+]

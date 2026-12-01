@@ -1,0 +1,10 @@
+test/
+klei.mcpb
+*.log
+.DS_Store
+.git/
+scripts/
+.claude-plugin/
+.mcp.json
+skills/
+.gitignore
